@@ -10,7 +10,7 @@
  * Recruiter Mode and can start empty. See CONTENT-GUIDE.md for templates.
  */
 window.GAME_CONTENT = {
-  "week": "Nov 23",
+  "week": "Nov 30",
   "resumes": [
     {
       "title": "Marketing Communications Manager",
@@ -186,6 +186,26 @@ window.GAME_CONTENT = {
         "Big-picture thinker"
       ],
       "tip": "This is the person who decides whether a job posting turns into a real hire. Use their exact phrases, then add one example: a forecast you built and the decision it changed. That tells me you know a plan only matters if someone acts on it."
+    },
+    {
+      "added": "2026-11-30",
+      "title": "Benefits Specialist",
+      "co": "Harborline Insurance · Remote",
+      "jd": "Help 2,000 employees actually understand their benefits. You'll handle [benefits administration], run [open enrollment], manage [leave management] cases, keep [vendor coordination] on track, and pull clean [HRIS reporting] for leadership.",
+      "right": [
+        "Benefits administration",
+        "Open enrollment",
+        "Leave management",
+        "Vendor coordination",
+        "HRIS reporting"
+      ],
+      "wrong": [
+        "Benefits season pro",
+        "Wire transfer whiz",
+        "Has a home printer",
+        "Great with paperwork"
+      ],
+      "tip": "Before you spend an hour tailoring, spend two minutes checking it's real. Find this exact job on the company's own careers page, check when it was first posted, and look for a real person's name attached. Remote roles get copied by scammers a lot. Real one? Then use their words: \"open enrollment,\" not \"benefits season.\""
     }
   ],
   "interview": [
@@ -523,6 +543,37 @@ window.GAME_CONTENT = {
           "fb": "The math checks out. The pitch doesn't. Keep the confidence, then add the one result that makes you the obvious pick."
         }
       ]
+    },
+    {
+      "added": "2026-11-30",
+      "q": "Your “interview” was 20 minutes of typing in a chat app. Then: “Great news, you’re hired! Reply with your bank details and a photo of your ID so we can set up payroll today.”",
+      "o": [
+        {
+          "t": "Send it all fast, before they give the job to someone else.",
+          "hp": -15,
+          "c": -5,
+          "fb": "Urgency is a scammer's favorite tool. Real offers don't vanish in an hour, and real payroll waits for real paperwork."
+        },
+        {
+          "t": "“Thank you! Please email the written offer from your company address, and I’ll do payroll forms in your onboarding system.” Then look up the company yourself and call its main number.",
+          "hp": 60,
+          "c": 8,
+          "best": true,
+          "fb": "Slow down and verify. Real employers send a written offer and collect bank and ID details through secure onboarding, usually after you've signed. Get the company's number from its own website, not from the chat."
+        },
+        {
+          "t": "Send the ID, but hold the bank details until later.",
+          "hp": 10,
+          "c": 1,
+          "fb": "Half a boundary. An ID photo is plenty for identity theft on its own. Verify the company first, then share anything."
+        },
+        {
+          "t": "“Sure! First, can the hiring manager hop on a quick video call?”",
+          "hp": 20,
+          "c": 3,
+          "fb": "Good instinct, and a real company can make that happen. But a friendly face proves less than you'd think. The company's own website and phone line are the check that counts."
+        }
+      ]
     }
   ],
   "circus": [
@@ -789,6 +840,33 @@ window.GAME_CONTENT = {
           "fb": "Staying in is fine. Staying quiet means you're guessing. One clear question can save you weeks of waiting."
         }
       ]
+    },
+    {
+      "added": "2026-11-30",
+      "q": "You're scrolling remote jobs and find a “Data Entry Associate” posting that looks super polished. Which line is the biggest red flag?",
+      "o": [
+        {
+          "t": "“Pay: $32–$95 an hour, depending on experience”",
+          "hp": 5,
+          "fb": "Fair catch. A range that wide, for data entry, is worth a question. Too-good pay is a warning sign. But there's a bigger one here."
+        },
+        {
+          "t": "“Training provided during your first week”",
+          "hp": -10,
+          "fb": "Normal, and a good sign. Ask what the training covers."
+        },
+        {
+          "t": "“Starter kit and software license: $85, refunded with your first paycheck”",
+          "hp": 50,
+          "best": true,
+          "fb": "Being asked for money is the biggest red flag there is. Real employers pay for the tools you need to do the job. If anyone asks you to pay to get hired, stop. In the US, you can report it at ReportFraud.ftc.gov."
+        },
+        {
+          "t": "“Fully remote, flexible hours”",
+          "hp": -5,
+          "fb": "Lots of real jobs are remote. Scammers know that too, so check remote roles on the company's own careers page before you apply."
+        }
+      ]
     }
   ],
   "recruiter": {
@@ -836,6 +914,17 @@ window.GAME_CONTENT = {
           "Take-home code and live coding look like two different people wrote them"
         ],
         "truth": "Fake. A masked location, a looked-up answer to an easy local question, and work in someone else's style. Verify contact details and run a short live exercise before any offer."
+      },
+      {
+        "added": "2026-11-30",
+        "n": "Grace T.",
+        "fake": 0,
+        "clues": [
+          "Asked for your full name and title, then called your company's main line to check you're real",
+          "Won't email a photo of her ID and asks for your secure portal instead",
+          "Returning to work after eight years at home"
+        ],
+        "truth": "Real. A fake recruiter using a big company's name nearly got her last month. Checking you out is exactly what you'd tell any candidate to do. Make yourself easy to verify, and never count caution against someone."
       }
     ],
     "offer": [
@@ -996,6 +1085,46 @@ window.GAME_CONTENT = {
             "b": -10,
             "post": "A verbal guarantee nobody approved",
             "fb": "Kind, but you just promised something only the business can promise. The hiring manager now has a commitment they never agreed to. Offer only what's in writing."
+          }
+        ]
+      },
+      {
+        "added": "2026-11-30",
+        "ask": "“Before we talk numbers: someone using your company’s name messaged me on a chat app about this same job and asked me to buy equipment from their vendor. Was that you?”",
+        "field": "Impersonation",
+        "o": [
+          {
+            "t": "“Oh, that happens. Anyway, about the salary…”",
+            "m": 1,
+            "a": -12,
+            "b": 0,
+            "post": "Offer discussed. The scam was never addressed.",
+            "fb": "They just told you someone used your name to target candidates. Brushing it off makes them wonder which one of you is real."
+          },
+          {
+            "t": "“That wasn’t us, and I’m so glad you didn’t pay. We never ask candidates for money or recruit over chat apps. Can you forward it? I’ll report it to our security team today. Your real offer comes from our company email, and the job is on our careers page.”",
+            "m": 3,
+            "a": 16,
+            "b": 4,
+            "best": 1,
+            "post": "Offer sent from the company email, job confirmed on the careers page, and the fake reported.",
+            "fb": "Answer clearly, thank them, then act. Report the fake, and make your real outreach easy to check: company email, careers page, main phone line. Scammers count on candidates having no way to tell."
+          },
+          {
+            "t": "“Definitely not us. Just ignore it.”",
+            "m": 1,
+            "a": 4,
+            "b": 0,
+            "post": "Offer discussed. The fake wasn't reported.",
+            "fb": "True and quick. But the fake is still out there, aiming at your next candidate. Ask for the message and pass it to whoever handles security or legal."
+          },
+          {
+            "t": "“Not us! Give me a minute, I'm posting a warning on our social pages right now.”",
+            "m": 2,
+            "a": 8,
+            "b": -8,
+            "post": "Call paused for a public warning nobody approved.",
+            "fb": "Right instinct, wrong moment and wrong owner. A public warning should come from the team that runs those channels. Report it today, then finish the call."
           }
         ]
       }
