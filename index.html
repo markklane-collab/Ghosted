@@ -377,14 +377,8 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
   <section class="screen" id="s-l5" hidden>
     <div><p class="meta">You made it. Now what?</p><h2 class="lvl"><em>Level 5:</em> The Final Offer</h2></div>
     <div class="offer">
-      <div class="from"><div class="hm">DM</div><div><b>Dana Morales</b><span>Hiring Manager · just now</span></div></div>
-      <dl class="terms">
-        <dt>Base salary</dt><dd id="oBase">$85,000</dd>
-        <dt>Bonus</dt><dd>5% annual</dd>
-        <dt>Work model</dt><dd id="oWork">Hybrid, 3 days in office</dd>
-        <dt>Signing bonus</dt><dd id="oSign">None</dd>
-        <dt>Start date</dt><dd>In 4 weeks</dd>
-      </dl>
+      <div class="from"><div class="hm" id="oHmI">DM</div><div><b id="oHm">Dana Morales</b><span id="oRole">Hiring Manager · just now</span></div></div>
+      <dl class="terms" id="oTerms"></dl>
     </div>
     <div class="chat" id="chat" aria-live="polite"></div>
     <div class="opts" id="l5opts"></div>
@@ -714,30 +708,86 @@ function startL4(){runQuiz({items:pickQ("circus",L4),metaWord:"Act",levelHTML:"<
 /* ---------- LEVEL 5: FINAL OFFER ---------- */
 function say(who,text){const d=document.createElement("div");d.className="msg "+(who==="me"?"me":"them");d.textContent=text;$("chat").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});}
 function choices(list){$("l5opts").innerHTML="";list.forEach((c,i)=>{const b=document.createElement("button");b.className="opt";b.id="l5-"+c.id;b.innerHTML=`<span class="k">${"ABC"[i]}</span><span>${c.t}</span>`;b.onclick=()=>{$("l5opts").innerHTML="";beep(560);c.go();};$("l5opts").appendChild(b);});}
+/* Level 5 offers: one is picked each play (never the same one twice in a row).
+   Every offer has the same five endings and points, so the leaderboard stays fair. */
+const OFFERS=[
+ {hm:"Dana Morales",role:"Hiring Manager",salary:85000,
+  terms:[["base","Base salary","$85,000"],["bonus","Bonus","5% annual"],["work","Work model","Hybrid, 3 days in office"],["sign","Signing bonus","None"],["start","Start date","In 4 weeks"]],
+  open:"Hi! This is Dana. The whole team loved meeting you, and we'd like to offer you the role. Details are above. Take your time.",
+  quick:"Wonderful. Welcome aboard! Paperwork is on its way.",decline:"I appreciate you telling me directly. Let's stay in touch.",
+  ask:{t:"\"Based on my research and experience, I was hoping for $92,000. Is there flexibility?\"",me:"Based on my research for this role and my experience, I was hoping for something closer to $92,000. Is there any flexibility?",
+   them:"That's a fair ask. I can do $90,000 plus a $3,000 signing bonus.",salary:90000,set:{base:"$90,000",sign:"$3,000"},
+   acc:"That works. I accept!",accThem:"Fantastic. We can't wait to have you.",desc:"You negotiated with research and grace, and got $5,000 more plus a signing bonus."},
+  flex:{t:"\"The salary works. Could we do 2 days in office instead of 3?\"",me:"The salary works for me. Would you be open to 2 days in the office instead of 3?",
+   them:"We can make 2 days work.",set:{work:"Hybrid, 2 days in office"},acc:"Perfect. I accept!",accThem:"Great. See you in four weeks.",
+   desc:"You knew money isn't the only lever, and you won back a day every week."},
+  bold:{t:"\"I need $120,000 or I walk.\"",me:"I need $120,000 or I'll have to walk.",them:"I understand, but that's well outside our range for this role. Our offer stands at $85,000."}},
+ {hm:"Priya Shah",role:"Director of Operations",salary:72000,
+  terms:[["base","Base salary","$72,000"],["work","Work model","Fully remote"],["sign","Signing bonus","None"],["start","Start date","In 2 weeks"],["due","Answer needed","Tomorrow, 5 PM"]],
+  open:"Hi, it's Priya! We'd love to have you on the team. The offer is above. We do need your answer by tomorrow at 5.",
+  quick:"Amazing! Welcome to the team. I'll send the paperwork tonight.",decline:"Thanks for letting me know so quickly. Best of luck out there!",
+  ask:{t:"\"I'm excited. Based on market data for this role, I was hoping for $78,000. Is there room?\"",me:"I'm really excited about this. Based on market data for this role, I was hoping for $78,000. Is there any room?",
+   them:"I can't get to $78,000, but I can do $76,000 plus a $2,000 signing bonus.",salary:76000,set:{base:"$76,000",sign:"$2,000"},
+   acc:"That works for me. I accept!",accThem:"Love it. Paperwork's on the way.",desc:"Even with a deadline ticking, you asked with data and got $4,000 more plus a signing bonus."},
+  flex:{t:"\"Could I have until Monday to decide, and start in 4 weeks so I can leave my job the right way?\"",me:"The offer looks great. Could I have until Monday to decide, and start in 4 weeks so I can leave my current job the right way?",
+   them:"Totally fair. Monday works, and so does a 4-week start.",set:{due:"Monday",start:"In 4 weeks"},acc:"Thank you. I don't even need until Monday. I accept!",accThem:"Wonderful. Welcome aboard!",
+   desc:"You pushed back on a rushed deadline and got the time to leave your old job well. A fair employer can wait a few days."},
+  bold:{t:"\"I need $100,000 or I walk.\"",me:"I need $100,000 or I'll have to walk.",them:"I hear you, but that's far outside the budget for this role. The offer stays at $72,000."}},
+ {hm:"Sam Okafor",role:"Hiring Manager",salary:95000,
+  terms:[["base","Base salary","$95,000"],["range","Posted pay range","$95,000–$110,000"],["bonus","Bonus","8% annual"],["work","Work model","Hybrid, 2 days in office"],["review","Pay review","Annual"]],
+  open:"Hi, Sam here. We'd love to bring you on. The offer is above, and I'm happy to answer any questions.",
+  quick:"Great to hear. Welcome to the team!",decline:"Thanks for being straight with me. The door's open if things change.",
+  ask:{t:"\"The posting listed $95K–$110K. With 6 years doing exactly this work, I was hoping for $104,000.\"",me:"Thank you! The posting listed $95,000 to $110,000. With six years doing exactly this work, I was hoping for $104,000.",
+   them:"That's a fair case. I can do $102,000.",salary:102000,set:{base:"$102,000"},
+   acc:"That works. I accept!",accThem:"Fantastic. Updated letter coming today.",desc:"You used the posted pay range to make a specific, fair ask, and got $7,000 more."},
+  flex:{t:"\"The base works. Could we add a 6-month pay review tied to clear goals?\"",me:"The base works for me. Could we add a pay review at six months, tied to clear goals?",
+   them:"Yes. I'll put the 6-month review and the goals in your offer letter.",set:{review:"At 6 months, goals in writing"},acc:"Perfect. I accept!",accThem:"Great. I'll send the updated letter today.",
+   desc:"You traded a bigger number today for a written path to a raise. Smart, as long as it's in the offer letter."},
+  bold:{t:"\"Top of the range, $110,000, or I walk.\"",me:"I need the top of the range, $110,000, or I'll have to walk.",them:"The top of the range is for people with more years in this exact role. Our offer stays at $95,000."}},
+ {hm:"Lena Park",role:"Head of Customer Success",salary:58000,
+  terms:[["base","Base salary","$58,000"],["work","Work model","On-site"],["learn","Learning budget","None"],["sign","Signing bonus","None"],["start","Start date","In 3 weeks"]],
+  open:"Hi! Lena here. The team was so impressed, and we'd love to have you. The offer is above. Let me know what you think.",
+  quick:"Yay! Welcome aboard. Paperwork is coming your way.",decline:"I understand. Thank you for being honest with me. Let's keep in touch.",
+  ask:{t:"\"Similar roles nearby pay $63K–$66K. Could you get closer to $64,000?\"",me:"Thank you! I've seen similar roles nearby paying $63,000 to $66,000. Could you get closer to $64,000?",
+   them:"You've done your homework. I can do $62,000 plus a $1,500 signing bonus.",salary:62000,set:{base:"$62,000",sign:"$1,500"},
+   acc:"That works. I accept!",accThem:"Wonderful. We can't wait to have you.",desc:"You brought local pay data and got $4,000 more plus a signing bonus."},
+  flex:{t:"\"The salary works. Could you cover the $1,200 certification course I mentioned?\"",me:"The salary works for me. Could you cover the $1,200 certification course I mentioned in my interview?",
+   them:"Yes. I'll add a $1,200 learning budget for your first year.",set:{learn:"$1,200 in year one"},acc:"Perfect. I accept!",accThem:"Great. See you in three weeks.",
+   desc:"You asked for growth, not just money, and got your training paid for."},
+  bold:{t:"\"I need $80,000 or I walk.\"",me:"I need $80,000 or I'll have to walk.",them:"That's well above what this role pays. The offer stays at $58,000."}}
+];
+let OF=OFFERS[0];
+function pickOffer(){let last=-1;try{last=+localStorage.getItem("gbtm-l5-last");}catch(e){}
+  let i=Math.floor(Math.random()*OFFERS.length);if(OFFERS.length>1&&i===last)i=(i+1+Math.floor(Math.random()*(OFFERS.length-1)))%OFFERS.length;
+  try{localStorage.setItem("gbtm-l5-last",i);}catch(e){}return OFFERS[i];}
+function setTerms(obj){Object.entries(obj).forEach(([k,v])=>{const d=$("o-"+k);if(d){d.textContent=v;d.classList.add("chg");}});}
 function startL5(){
-  S.salary=85000;$("oBase").textContent=money(85000);$("oWork").textContent="Hybrid, 3 days in office";$("oSign").textContent="None";
-  ["oBase","oWork","oSign"].forEach(id=>$(id).classList.remove("chg"));$("chat").innerHTML="";show("s-l5");
-  say("them","Hi! This is Dana. The whole team loved meeting you, and we'd like to offer you the role. Details are above. Take your time.");
+  OF=pickOffer();S.salary=OF.salary;S.endDesc=null;
+  $("oHm").textContent=OF.hm;$("oHmI").textContent=OF.hm.split(" ").map(w=>w[0]).join("");$("oRole").textContent=OF.role+" · just now";
+  const dl=$("oTerms");dl.innerHTML="";OF.terms.forEach(([k,l,v])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=l;dd.id="o-"+k;dd.textContent=v;dl.append(dt,dd);});
+  $("chat").innerHTML="";show("s-l5");
+  say("them",OF.open);
   choices([
-   {id:"acc",t:"Accept the offer as-is",go:()=>{say("me","Thank you! I'm happy to accept.");setTimeout(()=>{say("them","Wonderful. Welcome aboard! Paperwork is on its way.");finish("quick",150);},500);}},
+   {id:"acc",t:"Accept the offer as-is",go:()=>{say("me","Thank you! I'm happy to accept.");setTimeout(()=>{say("them",OF.quick);finish("quick",150);},500);}},
    {id:"neg",t:"Negotiate",go:negotiate},
-   {id:"dec",t:"Decline politely",go:()=>{say("me","Thank you so much. After a lot of thought, it's not the right fit for me right now.");setTimeout(()=>{say("them","I appreciate you telling me directly. Let's stay in touch.");S.salary=0;finish("free",100);},500);}}
+   {id:"dec",t:"Decline politely",go:()=>{say("me","Thank you so much. After a lot of thought, it's not the right fit for me right now.");setTimeout(()=>{say("them",OF.decline);S.salary=0;finish("free",100);},500);}}
   ]);
 }
 function negotiate(){
-  say("me","Thanks, Dana. I'm excited about this. Before I sign, could we talk through a couple of details?");
+  const first=OF.hm.split(" ")[0],A=OF.ask,F=OF.flex,B=OF.bold;
+  say("me",`Thanks, ${first}. I'm excited about this. Before I sign, could we talk through a couple of details?`);
   setTimeout(()=>{say("them","Of course. What's on your mind?");
     choices([
-     {id:"data",t:"\"Based on my research and experience, I was hoping for $92,000. Is there flexibility?\"",go:()=>{say("me","Based on my research for this role and my experience, I was hoping for something closer to $92,000. Is there any flexibility?");
-       setTimeout(()=>{say("them","That's a fair ask. I can do $90,000 plus a $3,000 signing bonus.");S.salary=90000;$("oBase").textContent=money(90000);$("oSign").textContent="$3,000";$("oBase").classList.add("chg");$("oSign").classList.add("chg");
-         choices([{id:"acc2",t:"Accept the improved offer",go:()=>{say("me","That works. I accept!");setTimeout(()=>{say("them","Fantastic. We can't wait to have you.");finish("advocate",300);},500);}}]);},700);}},
-     {id:"demand",t:"\"I need $120,000 or I walk.\"",go:()=>{say("me","I need $120,000 or I'll have to walk.");
-       setTimeout(()=>{say("them","I understand, but that's well outside our range for this role. Our offer stands at $85,000.");addConf(-5);
-         choices([{id:"acc3",t:"Accept $85,000",go:()=>{say("me","Okay. I'll accept the original offer.");setTimeout(()=>{say("them","Great. Welcome to the team.");finish("bold",120);},500);}},
+     {id:"data",t:A.t,go:()=>{say("me",A.me);
+       setTimeout(()=>{say("them",A.them);S.salary=A.salary;setTerms(A.set);
+         choices([{id:"acc2",t:"Accept the improved offer",go:()=>{say("me",A.acc);setTimeout(()=>{say("them",A.accThem);S.endDesc=A.desc;finish("advocate",300);},500);}}]);},700);}},
+     {id:"demand",t:B.t,go:()=>{say("me",B.me);
+       setTimeout(()=>{say("them",B.them);addConf(-5);
+         choices([{id:"acc3",t:"Accept "+money(OF.salary),go:()=>{say("me","Okay. I'll accept the original offer.");setTimeout(()=>{say("them","Great. Welcome to the team.");finish("bold",120);},500);}},
                   {id:"dec3",t:"Walk away",go:()=>{say("me","Then I'll respectfully pass.");setTimeout(()=>{say("them","Understood. Best of luck.");S.salary=0;finish("free",80);},500);}}]);},700);}},
-     {id:"flex",t:"\"The salary works. Could we do 2 days in office instead of 3?\"",go:()=>{say("me","The salary works for me. Would you be open to 2 days in the office instead of 3?");
-       setTimeout(()=>{say("them","We can make 2 days work.");$("oWork").textContent="Hybrid, 2 days in office";$("oWork").classList.add("chg");
-         choices([{id:"acc4",t:"Accept the offer",go:()=>{say("me","Perfect. I accept!");setTimeout(()=>{say("them","Great. See you in four weeks.");finish("flex",250);},500);}}]);},700);}}
+     {id:"flex",t:F.t,go:()=>{say("me",F.me);
+       setTimeout(()=>{say("them",F.them);setTerms(F.set);
+         choices([{id:"acc4",t:"Accept the offer",go:()=>{say("me",F.acc);setTimeout(()=>{say("them",F.accThem);S.endDesc=F.desc;finish("flex",250);},500);}}]);},700);}}
     ]);},600);
 }
 const ENDINGS={
@@ -762,7 +812,7 @@ function end(){
   $("endTitle").innerHTML=E.title;$("eHP").textContent=S.hp.toLocaleString("en-US");
   $("eApps").textContent=ROUNDS.length;$("eHuman").textContent=S.l1pass;$("eGhost").textContent=rej;$("eReplies").textContent=S.replies;$("eFlags").textContent=S.flags+"/3";
   $("eOffer").textContent=S.salary?money(S.salary).replace(",000","K"):"Passed";
-  $("badgeName").textContent=E.badge;$("badgeDesc").textContent=E.desc;$("medal").textContent=Math.round(S.hp/100)/10+"K HP";
+  $("badgeName").textContent=E.badge;$("badgeDesc").textContent=S.endDesc||E.desc;$("medal").textContent=Math.round(S.hp/100)/10+"K HP";
   const out=S.salary?`landed a ${money(S.salary)} offer`:"turned down an offer that wasn't right";
   $("shareText").textContent=`I just played Ghosted by the Machine: The Game.\n\nI sent ${ROUNDS.length} applications, got past the ATS ${S.l1pass} ${S.l1pass===1?"time":"times"}, survived an AI interviewer, caught ${S.replies} real replies through ${rej} rejections, spotted ${S.flags}/3 red flags, and ${out}.\n\nFinal score: ${S.hp.toLocaleString("en-US")} Human Points. Badge: ${E.badge}.\n\nCan you beat the hiring machine? And if you work in hiring, try the new Recruiter Mode and play the other side of the desk.\n\nPlay free: ${GAME_URL}\n\n#MakeHiringHumanAgain`;
   $("copyBtn").textContent="Copy for LinkedIn";track("game-finished");track("ending-"+(S.ending||"quick"));yay();show("s-end");
