@@ -554,9 +554,12 @@ function paint1(){const p=match();$("fill").style.width=p+"%";$("pct").textConte
 const RECENT=4,NEW_DAYS=14;
 function isNew(x){if(!x||!x.added)return false;const age=Date.now()-Date.parse(x.added+"T13:00:00Z");return age>=0&&age<NEW_DAYS*864e5;}
 function pickQ(k,fb,n=3){const b=window.GAME_CONTENT&&GAME_CONTENT[k];if(!(Array.isArray(b)&&b.length>=3))return shuffle(fb).slice(0,n);
-  const newest=b[b.length-1],fresh=b.filter(isNew).reverse(),front=fresh.includes(newest)?fresh:[newest,...fresh];
-  const rest=b.filter(x=>!front.includes(x)),recent=shuffle(rest.slice(-RECENT)),older=shuffle(rest.slice(0,-RECENT));
-  return shuffle([...front,...recent,...older].slice(0,n));}
+  /* Every play includes this week's newest item. The other slots draw from the whole bank, with recent items a little more likely. */
+  const newest=b[b.length-1],rest=b.slice(0,-1),cut=rest.length-RECENT;
+  return shuffle([newest,...wPick(rest,(x,i)=>i>=cut?2:1,n-1)]);}
+function wPick(a,wf,k){const p=a.map((x,i)=>({x,w:wf(x,i)})),out=[];
+  while(out.length<k&&p.length){let r=Math.random()*p.reduce((t,o)=>t+o.w,0),j=0;while(j<p.length-1&&(r-=p[j].w)>0)j++;out.push(p[j].x);p.splice(j,1);}
+  return out;}
 const newTag=it=>isNew(it)?' <span class="newTag">New</span>':"";
 const L1_ROUNDS=2,T1_FIRST=35;
 function startL1(){ROUNDS.splice(0,ROUNDS.length,...pickQ("resumes",ROUNDS.slice(),L1_ROUNDS));r=0;S.l1pass=0;S.l1fail=0;startRound();}

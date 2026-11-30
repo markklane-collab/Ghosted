@@ -558,6 +558,9 @@ function dHud(){
 }
 /* Weekly content: extra scenarios from content.js (window.GAME_CONTENT.recruiter) */
 function rShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function wPick(a,wf,k){const p=a.map((x,i)=>({x,w:wf(x,i)})),out=[];
+  while(out.length<k&&p.length){let r=Math.random()*p.reduce((t,o)=>t+o.w,0),j=0;while(j<p.length-1&&(r-=p[j].w)>0)j++;out.push(p[j].x);p.splice(j,1);}
+  return out;}
 function weekly(k){const r=window.GAME_CONTENT&&GAME_CONTENT.recruiter;return r&&Array.isArray(r[k])?r[k]:[];}
 const okAsk=Q=>Q&&typeof Q.ask==="string"&&typeof Q.field==="string"&&Array.isArray(Q.o)&&Q.o.length===4&&Q.o.filter(o=>o.best).length===1&&Q.o.every(o=>typeof o.t==="string"&&typeof o.post==="string"&&typeof o.fb==="string"&&[o.m,o.a,o.b].every(n=>typeof n==="number"));
 const NEW_DAYS=14;
@@ -568,8 +571,8 @@ function dStart(key,timed){
   dCfg=DIALOGS[key];
   if(key==="offer"){const extra=weekly("offer").filter(okAsk),newest=extra[extra.length-1],pool=DIALOGS.offer.asks.concat(extra);
     /* Every play includes this week's newest offer-call question. */
-    if(pool.length>4){const recent=extra.slice(0,-1).reverse().slice(0,2),front=newest?[newest,...recent]:recent,rest=rShuffle(pool.filter(q=>!front.includes(q)));
-      dCfg=Object.assign({},DIALOGS.offer,{asks:rShuffle(front.concat(rest).slice(0,4))});}}
+    if(pool.length>4){const others=pool.filter(q=>q!==newest),recentW=extra.slice(0,-1).slice(-2);
+      dCfg=Object.assign({},DIALOGS.offer,{asks:rShuffle((newest?[newest]:[]).concat(wPick(others,q=>recentW.includes(q)?2:1,newest?3:4)))});}}
   const c=dCfg;
   D={key,timed,left:c.len,a:c.a.v,b:c.b.v,q:0,picks:[],paused:false,timedOut:false};
   $("dALabel").firstChild.nodeValue=c.a.label+" ";$("dBLabel").firstChild.nodeValue=c.b.label+" ";
@@ -717,9 +720,9 @@ const SUSPECTS_BASE=[
 let SUSPECTS=SUSPECTS_BASE.slice();
 function drawSuspects(){const extra=weekly("suspects").filter(okSuspect),newest=extra[extra.length-1],pool=SUSPECTS_BASE.concat(extra);
   /* Every play includes this week's newest candidate. */
-  /* Then lean on the most recent weekly candidates before the built-in ones. */
-  const pick=(isFake,k)=>{const wk=extra.filter(c=>!!c.fake===isFake).reverse(),recent=wk.slice(0,2),rest=rShuffle(wk.slice(2).concat(SUSPECTS_BASE.filter(c=>!!c.fake===isFake)));
-    const front=newest&&!!newest.fake===isFake?[newest,...recent.filter(c=>c!==newest)]:recent;return front.concat(rest.filter(c=>!front.includes(c))).slice(0,k);};
+  /* The rest draw from every candidate, with recent weekly ones a little more likely. */
+  const recentW=extra.slice(-5,-1),pick=(isFake,k)=>{const all=pool.filter(c=>!!c.fake===isFake),lock=newest&&!!newest.fake===isFake?[newest]:[];
+    return lock.concat(wPick(all.filter(c=>!lock.includes(c)),c=>recentW.includes(c)?2:1,k-lock.length));};
   const fakes=pick(true,3),reals=pick(false,5);
   return rShuffle(fakes.concat(reals));}
 const R_LEN=16,R_TICK=3000,R_VER=3;
