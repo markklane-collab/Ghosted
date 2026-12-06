@@ -10,7 +10,7 @@
  * Recruiter Mode and can start empty. See CONTENT-GUIDE.md for templates.
  */
 window.GAME_CONTENT = {
-  "week": "Nov 30",
+  "week": "Dec 7",
   "resumes": [
     {
       "title": "Marketing Communications Manager",
@@ -206,6 +206,26 @@ window.GAME_CONTENT = {
         "Great with paperwork"
       ],
       "tip": "Before you spend an hour tailoring, spend two minutes checking it's real. Find this exact job on the company's own careers page, check when it was first posted, and look for a real person's name attached. Remote roles get copied by scammers a lot. Real one? Then use their words: \"open enrollment,\" not \"benefits season.\""
+    },
+    {
+      "added": "2026-12-07",
+      "title": "Recruiting Operations Specialist",
+      "co": "Kestrel Ridge Hospitality · Hybrid",
+      "jd": "We're adding AI interview tools and we want to do it right. Looking for someone with [applicant tracking system] experience, a love of [candidate experience], and skill in [interview scheduling] and [process documentation]. Must take [data privacy] seriously, because candidates deserve to know how their information is used.",
+      "right": [
+        "Applicant tracking system",
+        "Candidate experience",
+        "Interview scheduling",
+        "Process documentation",
+        "Data privacy"
+      ],
+      "wrong": [
+        "AI ninja",
+        "Robot whisperer",
+        "Moves fast and breaks things",
+        "Fluent in buzzwords"
+      ],
+      "tip": "Riley says: Mirror their exact words, then prove you'd keep the human part human. A line like \"Wrote a plain-English FAQ telling candidates how our interview tools work and how to reach a person\" beats any claim to be an AI expert."
     }
   ],
   "interview": [
@@ -574,6 +594,37 @@ window.GAME_CONTENT = {
           "fb": "Good instinct, and a real company can make that happen. But a friendly face proves less than you'd think. The company's own website and phone line are the check that counts."
         }
       ]
+    },
+    {
+      "added": "2026-12-07",
+      "q": "You log on expecting the hiring manager. Instead: “Hi! I’m Max, your AI interviewer. This conversation is recorded and scored. Let’s begin!” What do you do?",
+      "o": [
+        {
+          "t": "Panic and close the tab",
+          "hp": -15,
+          "c": -4,
+          "fb": "Totally understandable, and it probably ends your shot. If you'd rather not do an AI interview, say so in writing to the recruiter and ask about other options. Don't just vanish."
+        },
+        {
+          "t": "“Happy to start. Quick question first: what are you scoring, and does a person review my answers?” Then answer with specific examples.",
+          "hp": 60,
+          "c": 8,
+          "best": true,
+          "fb": "You're allowed to ask how you're being judged. In one recent survey, 1 in 5 job seekers only found out it was AI once the interview started. Ask what's measured and whether a human reviews it, then give the same specific, story-based answers you'd give a person."
+        },
+        {
+          "t": "Just start talking and hope for the best",
+          "hp": 20,
+          "c": 3,
+          "fb": "Fine, and you'll get through it. But you missed the easiest question of the day: what's being scored and who looks at it. Knowing that helps you aim your answers."
+        },
+        {
+          "t": "“Max, be honest. Are you nervous too?”",
+          "hp": 10,
+          "c": 2,
+          "fb": "Max is not nervous. Max is never nervous. Save the charm for the human round, and ask the real question: what does Max actually measure?"
+        }
+      ]
     }
   ],
   "circus": [
@@ -867,6 +918,33 @@ window.GAME_CONTENT = {
           "fb": "Lots of real jobs are remote. Scammers know that too, so check remote roles on the company's own careers page before you apply."
         }
       ]
+    },
+    {
+      "added": "2026-12-07",
+      "q": "Your invite for the “final step” arrives: a pre-recorded video interview. Which line in the email is the biggest red flag?",
+      "o": [
+        {
+          "t": "“It takes about 20 minutes.”",
+          "hp": -10,
+          "fb": "A clear time estimate is respectful. That's a green flag, not a red one."
+        },
+        {
+          "t": "“Your recording is scored automatically, and our system makes the final decision.”",
+          "hp": 50,
+          "best": true,
+          "fb": "Nobody human ever looks? That's the flag. Even some AI interview vendors recommend a human review before anyone is declined. Reply and ask: \"Will a person review my interview before a decision, and can I request a live conversation instead?\""
+        },
+        {
+          "t": "“You'll get one practice question before you start.”",
+          "hp": -10,
+          "fb": "A practice round is a kindness. Use it to check your lighting, sound, and pacing."
+        },
+        {
+          "t": "“Need an accommodation? Just reply to this email.”",
+          "hp": 5,
+          "fb": "That's a green flag. Saying how to ask for an accommodation up front is exactly what good processes do."
+        }
+      ]
     }
   ],
   "recruiter": {
@@ -925,6 +1003,17 @@ window.GAME_CONTENT = {
           "Returning to work after eight years at home"
         ],
         "truth": "Real. A fake recruiter using a big company's name nearly got her last month. Checking you out is exactly what you'd tell any candidate to do. Make yourself easy to verify, and never count caution against someone."
+      },
+      {
+        "added": "2026-12-07",
+        "n": "“Jordan Pike”",
+        "fake": 1,
+        "clues": [
+          "Same four-second pause before every answer, whether the question is easy or hard",
+          "Asked about “FlexQueue 9,” a tool you made up, and gave a confident two-minute answer",
+          "Polished answers everywhere, but can't say what they'd do differently on their own last project"
+        ],
+        "truth": "Fake. A hidden AI answer tool was feeding every line. The giveaway: a confident answer about a tool that doesn't exist. Real people say “I haven't used that.” Ask follow-ups about their own past work, and treat a hunch as something to verify, not a verdict."
       }
     ],
     "offer": [
@@ -1125,6 +1214,46 @@ window.GAME_CONTENT = {
             "b": -8,
             "post": "Call paused for a public warning nobody approved.",
             "fb": "Right instinct, wrong moment and wrong owner. A public warning should come from the team that runs those channels. Report it today, then finish the call."
+          }
+        ]
+      },
+      {
+        "added": "2026-12-07",
+        "ask": "“Honest question before I sign: I used AI to tighten up my résumé and cover letter. Now I’m worried someone will decide I’m a fraud. Is that going to come back on me?”",
+        "field": "AI-polished application",
+        "o": [
+          {
+            "t": "“Everyone does it. Don’t worry about it.”",
+            "m": 1,
+            "a": 5,
+            "b": 0,
+            "post": "Nothing in writing",
+            "fb": "Kind, but vague. They still don't know the actual rules, and \"don't worry\" isn't a policy."
+          },
+          {
+            "t": "“Thanks for telling me. Polishing with AI is fine here. We hired you on what you showed in the interviews and work sample. I’ll send our AI-use guidelines so you know the rules from day one.”",
+            "m": 3,
+            "a": 15,
+            "b": 5,
+            "best": 1,
+            "post": "Offer, plus the company's AI-use guidelines",
+            "fb": "Honesty met with honesty. You named the real evidence (their interviews and work), and you gave them the rules in writing. That's how trust starts before day one."
+          },
+          {
+            "t": "“Hmm. Let me check with the hiring manager whether that changes anything.”",
+            "m": 2,
+            "a": -10,
+            "b": -5,
+            "post": "Offer paused for “review”",
+            "fb": "You just punished the most honest candidate of the year. The skills evidence was already there. Pausing makes them feel like a suspect and makes the hiring manager wonder why."
+          },
+          {
+            "t": "“Off the record, lots of people do. Just don’t mention it to anyone else.”",
+            "m": 1,
+            "a": 5,
+            "b": -10,
+            "post": "A secret to keep",
+            "fb": "Now there's a hidden rule and a secret. Candidates deserve the real policy, and hiring managers deserve recruiters who don't make side deals."
           }
         ]
       }
