@@ -10,7 +10,7 @@
  * Recruiter Mode and can start empty. See CONTENT-GUIDE.md for templates.
  */
 window.GAME_CONTENT = {
-  "week": "Dec 7",
+  "week": "Dec 14",
   "resumes": [
     {
       "title": "Marketing Communications Manager",
@@ -226,6 +226,26 @@ window.GAME_CONTENT = {
         "Fluent in buzzwords"
       ],
       "tip": "Riley says: Mirror their exact words, then prove you'd keep the human part human. A line like \"Wrote a plain-English FAQ telling candidates how our interview tools work and how to reach a person\" beats any claim to be an AI expert."
+    },
+    {
+      "added": "2026-12-14",
+      "title": "Compensation Analyst",
+      "co": "Northfield Logistics · Hybrid",
+      "jd": "Help us build pay people can actually understand. You'll run [salary benchmarking] and [market pricing], keep our [job architecture] clean, lead the annual [pay equity] review, and turn it all into clear answers using [Excel].",
+      "right": [
+        "Salary benchmarking",
+        "Market pricing",
+        "Job architecture",
+        "Pay equity",
+        "Excel"
+      ],
+      "wrong": [
+        "Competitive salary",
+        "Vibes-based raises",
+        "Rockstar mindset",
+        "Synergy"
+      ],
+      "tip": "Riley here. More postings show a pay range now, so someone has to build those ranges and explain them. Pay teams love proof: swap \"helped with salaries\" for \"benchmarked 40 roles against market data.\" And no, \"competitive salary\" isn't a skill. It's the thing you're trying to fix."
     }
   ],
   "interview": [
@@ -625,6 +645,37 @@ window.GAME_CONTENT = {
           "fb": "Max is not nervous. Max is never nervous. Save the charm for the human round, and ask the real question: what does Max actually measure?"
         }
       ]
+    },
+    {
+      "added": "2026-12-14",
+      "q": "Your last title was bigger than this one. So be honest: aren't you overqualified for this role?",
+      "o": [
+        {
+          "t": "Honestly? I just need a job right now.",
+          "hp": 5,
+          "c": -2,
+          "fb": "Real, and nothing to be ashamed of. But it tells them you'll leave the second something better shows up. Give them a reason to believe you'll stay."
+        },
+        {
+          "t": "I've done the bigger version of this job. Now I want to be hands-on again, on a team that's solving the problem you described. I know you're wondering if I'll stay, so here's why I would, and what I'd fix in my first 90 days.",
+          "hp": 60,
+          "c": 8,
+          "best": true,
+          "fb": "You named the real worry (\"will they leave?\") before they had to ask it, and you gave a reason that's about the work, not just the paycheck. Lots of people are trading title for stability right now. Own the choice. Don't apologize for it."
+        },
+        {
+          "t": "Not at all. I deleted my last two jobs from my résumé, so I'm perfectly qualified now.",
+          "hp": 5,
+          "c": 1,
+          "fb": "Ha. Shrinking your résumé to fit a box is tempting, but it creates gaps you then have to explain. Keep the experience. Reframe it around why you want this role."
+        },
+        {
+          "t": "With respect, I'm not overqualified. You're underpaying.",
+          "hp": -15,
+          "c": -4,
+          "fb": "Might even be true. But in an interview it lands as a fight, not a fit. Save the pay talk for when they want you, and bring market data when you do."
+        }
+      ]
     }
   ],
   "circus": [
@@ -945,6 +996,33 @@ window.GAME_CONTENT = {
           "fb": "That's a green flag. Saying how to ask for an accommodation up front is exactly what good processes do."
         }
       ]
+    },
+    {
+      "added": "2026-12-14",
+      "q": "The posting said \"Hybrid, flexible.\" Your written offer says: \"Hybrid. In-office expectations set by your manager and subject to change.\" Then the manager adds, \"Most of the team is in five days.\" What's the red flag?",
+      "o": [
+        {
+          "t": "Nothing. \"Hybrid\" is hybrid.",
+          "hp": -10,
+          "fb": "\"Hybrid\" can mean one day or five. If the number isn't written down, it can change the week after you start."
+        },
+        {
+          "t": "The offer never says how many days, and the team is already in five. Ask for the in-office days in writing, and price in the commute before you sign.",
+          "hp": 50,
+          "best": true,
+          "fb": "Right. A longer commute is a pay cut in disguise: gas, transit, parking, time. Ask \"How many days, which days, and who can change it?\" Get the answer in the offer, then do the math."
+        },
+        {
+          "t": "The manager said too much. Pretend you didn't hear it.",
+          "hp": -10,
+          "fb": "The manager just did you a favor by being honest. Use it. Ask about it now, while you still have leverage."
+        },
+        {
+          "t": "Accept, then just quietly work from home and see what happens.",
+          "hp": 5,
+          "fb": "Bold. Also a great way to start a new job in trouble. Settle the expectation before day one, not after."
+        }
+      ]
     }
   ],
   "recruiter": {
@@ -1014,6 +1092,17 @@ window.GAME_CONTENT = {
           "Polished answers everywhere, but can't say what they'd do differently on their own last project"
         ],
         "truth": "Fake. A hidden AI answer tool was feeding every line. The giveaway: a confident answer about a tool that doesn't exist. Real people say “I haven't used that.” Ask follow-ups about their own past work, and treat a hunch as something to verify, not a verdict."
+      },
+      {
+        "added": "2026-12-14",
+        "n": "Leslie R.",
+        "fake": 0,
+        "clues": [
+          "Was a director two jobs ago, now applying for a senior specialist role",
+          "Asking salary is well below what she made at her peak",
+          "Last two jobs each lasted under a year"
+        ],
+        "truth": "Real. Laid off twice in a rough market, and chose a step back for stability. Lots of people are trading title and pay for security right now. A step down isn't a red flag. Ask what she wants from the role, not why she \"settled.\""
       }
     ],
     "offer": [
@@ -1254,6 +1343,46 @@ window.GAME_CONTENT = {
             "b": -10,
             "post": "A secret to keep",
             "fb": "Now there's a hidden rule and a secret. Candidates deserve the real policy, and hiring managers deserve recruiters who don't make side deals."
+          }
+        ]
+      },
+      {
+        "added": "2026-12-14",
+        "ask": "“I’ll be honest. Your range tops out below what I made before I got laid off. I want this job. Is there any real path back up, or is this it?”",
+        "field": "Pay growth",
+        "o": [
+          {
+            "t": "“It’s the budget. That’s just the market right now.”",
+            "m": 1,
+            "a": -10,
+            "b": 0,
+            "post": "Base at budget, no path",
+            "fb": "Maybe true, but it shuts the door on a candidate who just trusted you with something hard. They'll sign, and they'll keep looking."
+          },
+          {
+            "t": "“Fair question. Here’s where you land in the range and why. Here’s when pay reviews happen and what moves people up. And I’ll ask the manager to put a six-month pay review in your offer.”",
+            "m": 3,
+            "a": 15,
+            "b": 4,
+            "best": 1,
+            "post": "Base in range + six-month pay review in writing",
+            "fb": "Straight answer, a real path, and something in writing. You didn't promise money you don't control. You gave them a plan they can hold you to."
+          },
+          {
+            "t": "“Don’t worry. People here move up fast.”",
+            "m": 1,
+            "a": 5,
+            "b": 0,
+            "post": "Base in range + a verbal promise",
+            "fb": "Nice vibe, zero detail. \"Fast\" isn't a timeline. If it doesn't happen, this line becomes the reason they stop trusting you."
+          },
+          {
+            "t": "“Let me push for the very top of the range right now.”",
+            "m": 2,
+            "a": 10,
+            "b": -10,
+            "post": "Top of range, no review plan",
+            "fb": "Sometimes right. But pushing with no case annoys the manager and leaves no room for future raises. Build the case first: skills, market data, what they'd lose by waiting."
           }
         ]
       }
