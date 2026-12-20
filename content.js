@@ -10,7 +10,7 @@
  * Recruiter Mode and can start empty. See CONTENT-GUIDE.md for templates.
  */
 window.GAME_CONTENT = {
-  "week": "Dec 7",
+  "week": "Dec 21",
   "resumes": [
     {
       "title": "Marketing Communications Manager",
@@ -226,6 +226,26 @@ window.GAME_CONTENT = {
         "Fluent in buzzwords"
       ],
       "tip": "Riley says: Mirror their exact words, then prove you'd keep the human part human. A line like \"Wrote a plain-English FAQ telling candidates how our interview tools work and how to reach a person\" beats any claim to be an AI expert."
+    },
+    {
+      "added": "2026-12-21",
+      "title": "Customer Experience Associate",
+      "co": "Harborview Outfitters · On-site · Seasonal to permanent",
+      "jd": "The holiday rush is over, and we're keeping our best people. Seasonal hires, please apply. We want [adaptability] when the line hits the door, sharp [time management], clear [communication], real [teamwork], and calm [problem-solving] when the register freezes.",
+      "right": [
+        "Adaptability",
+        "Time management",
+        "Communication",
+        "Teamwork",
+        "Problem-solving"
+      ],
+      "wrong": [
+        "Holiday spirit",
+        "Hard worker",
+        "Gift-wrap black belt",
+        "People person"
+      ],
+      "tip": "Don't leave your holiday job off your résumé. In a recent survey, most hiring managers said seasonal roles build job-ready skills. Name the skill in their words, then prove it: \"Handled the returns desk solo the week after the holidays.\""
     }
   ],
   "interview": [
@@ -625,6 +645,37 @@ window.GAME_CONTENT = {
           "fb": "Max is not nervous. Max is never nervous. Save the charm for the human round, and ask the real question: what does Max actually measure?"
         }
       ]
+    },
+    {
+      "added": "2026-12-21",
+      "q": "You've clearly got a lot of experience. So... how are you with new technology?",
+      "o": [
+        {
+          "t": "I'm a really fast learner!",
+          "hp": 20,
+          "c": 3,
+          "fb": "True, maybe, but it's a claim with no proof. Everyone says it. Give them one tool and one result instead."
+        },
+        {
+          "t": "Last spring our team switched systems. I learned it first and trained six coworkers. I also use AI tools to draft reports now. What does your team use day to day?",
+          "hp": 60,
+          "c": 8,
+          "best": true,
+          "fb": "That question can carry an assumption. Don't argue it. Answer it with proof: a recent tool, what you did with it, and a question back. Something from this year beats twenty years of \"experience with software.\""
+        },
+        {
+          "t": "Is this a question about my age?",
+          "hp": -5,
+          "c": -2,
+          "fb": "You might be reading the subtext right. But leading with the accusation puts the room on defense. Prove your skills first. If the questions keep circling your age, that tells you plenty about the culture."
+        },
+        {
+          "t": "I once fixed the office printer. Nobody has done that before or since.",
+          "hp": 10,
+          "c": 2,
+          "fb": "Legendary. But printer heroics are old proof. Bring a tool you learned this year and what it helped you do."
+        }
+      ]
     }
   ],
   "circus": [
@@ -945,6 +996,33 @@ window.GAME_CONTENT = {
           "fb": "That's a green flag. Saying how to ask for an accommodation up front is exactly what good processes do."
         }
       ]
+    },
+    {
+      "added": "2026-12-21",
+      "q": "A marketing posting looks perfect for you. Which line is the biggest red flag?",
+      "o": [
+        {
+          "t": "Must be comfortable with tight deadlines",
+          "hp": -5,
+          "fb": "Normal for marketing. Just ask what \"tight\" means in a typical week."
+        },
+        {
+          "t": "Looking for a digital native to join our young, high-energy team",
+          "hp": 50,
+          "best": true,
+          "fb": "That's age-coded language. It can screen out experienced people before anyone reads a résumé. If you still apply, lead with recent tools and results, and ask how the team works across generations. Hiring managers: name the skill you need, not the generation."
+        },
+        {
+          "t": "3–5 years of experience preferred",
+          "hp": -10,
+          "fb": "\"Preferred\" isn't \"required.\" Ranges are a guide. If you can do the work, apply."
+        },
+        {
+          "t": "You'll use a chat app, project boards, and a design tool daily",
+          "hp": 5,
+          "fb": "Not a red flag, it's a study guide. Learn any tool you don't know before the interview, then mention it."
+        }
+      ]
     }
   ],
   "recruiter": {
@@ -1014,6 +1092,17 @@ window.GAME_CONTENT = {
           "Polished answers everywhere, but can't say what they'd do differently on their own last project"
         ],
         "truth": "Fake. A hidden AI answer tool was feeding every line. The giveaway: a confident answer about a tool that doesn't exist. Real people say “I haven't used that.” Ask follow-ups about their own past work, and treat a hunch as something to verify, not a verdict."
+      },
+      {
+        "added": "2026-12-21",
+        "n": "Walt H.",
+        "fake": 0,
+        "clues": [
+          "Résumé only covers the last 15 years",
+          "No graduation year anywhere",
+          "Takes notes with pen and paper during the video call"
+        ],
+        "truth": "Real. Trimming older jobs and the graduation year is common advice for experienced people worried about age bias. Paper notes aren't a tech problem. Judge the work, not the timeline."
       }
     ],
     "offer": [
@@ -1254,6 +1343,46 @@ window.GAME_CONTENT = {
             "b": -10,
             "post": "A secret to keep",
             "fb": "Now there's a hidden rule and a secret. Candidates deserve the real policy, and hiring managers deserve recruiters who don't make side deals."
+          }
+        ]
+      },
+      {
+        "added": "2026-12-21",
+        "ask": "“Honest question before I sign. I’ll be one of the older people on this team. Do I get the same training and promotion shot as everyone else, or am I here to ride it out?”",
+        "field": "Growth at any age",
+        "o": [
+          {
+            "t": "Honestly, a lot of folks at your stage just want stability. The role's pretty steady.",
+            "m": 1,
+            "a": -15,
+            "b": 0,
+            "post": "Nothing on growth",
+            "fb": "That's an assumption about age dressed up as kindness. Ask what they want. Don't guess. And never let \"stage of life\" into a hiring note."
+          },
+          {
+            "t": "Same shot, and I'll show you. You get the same 90-day training plan as every new hire, and a growth talk with your manager in month three. Want that in the offer letter?",
+            "m": 3,
+            "a": 15,
+            "b": 5,
+            "best": 1,
+            "post": "Standard training plan and a 90-day growth check-in, in writing",
+            "fb": "Answer the real worry with what happens and when. Writing it down makes it real. Even better: give every hire the same development plan, so nobody gets skipped because of an assumption."
+          },
+          {
+            "t": "Great question. Let me check with the hiring manager and get back to you today.",
+            "m": 2,
+            "a": 5,
+            "b": 2,
+            "post": "Follow-up on training promised",
+            "fb": "Honest, and better than guessing. Next time, know the training plan before the call so you can answer on the spot."
+          },
+          {
+            "t": "I'll get you a bigger training budget than anyone else on the team.",
+            "m": 1,
+            "a": 10,
+            "b": -10,
+            "post": "Extra training budget promised (not approved)",
+            "fb": "Generous, but you just promised money you don't control, and singled them out. Same shot means the same plan, not a side deal."
           }
         ]
       }
